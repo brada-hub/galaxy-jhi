@@ -171,46 +171,6 @@ function FloatingBackground({ step }) {
 }
 
 
-function ProgressBar({ currentStep }) {
-  const percent = ((currentStep - 1) / (TOTAL_STEPS - 1)) * 100;
-  const activeTheme = THEMES[currentStep] || THEMES[1];
-
-  return (
-    <div className="fixed top-0 left-0 right-0 z-50 px-4 py-4 bg-white/70 backdrop-blur-md border-b border-gray-100/60 shadow-sm transition-all duration-1000">
-      <div className="max-w-md mx-auto relative px-2">
-        {/* Track */}
-        <div className="h-1.5 w-full bg-gray-100 rounded-full relative overflow-hidden">
-          <motion.div
-            className="h-full"
-            style={{ backgroundColor: activeTheme.accent }}
-            initial={false}
-            animate={{ width: `${percent}%` }}
-            transition={{ type: 'spring', stiffness: 80, damping: 15 }}
-          />
-        </div>
-
-        {/* Sliding Heart Icon */}
-        <motion.div
-          className="absolute -top-2"
-          style={{ left: `calc(${percent}% - 10px)` }}
-          layout
-          transition={{ type: 'spring', stiffness: 80, damping: 15 }}
-        >
-          <Heart 
-            className="drop-shadow-[0_2px_6px_rgba(0,0,0,0.15)] animate-bounce" 
-            style={{ 
-              color: activeTheme.accent, 
-              fill: activeTheme.accent,
-              transition: 'color 1s, fill 1s'
-            }} 
-            size={20} 
-          />
-        </motion.div>
-      </div>
-    </div>
-  );
-}
-
 const pageVariants = {
   initial: { opacity: 0, x: 50 },
   animate: { opacity: 1, x: 0, transition: { ease: "easeInOut", duration: 0.6 } },
@@ -283,7 +243,6 @@ export default function App() {
       style={{ background: currentBackground }}
     >
       <FloatingBackground step={step} />
-      <ProgressBar currentStep={step} />
 
       {/* Discrete Floating Music Button */}
       <button
@@ -315,7 +274,7 @@ export default function App() {
       />
 
       {/* Fully centered container */}
-      <div className="pt-24 pb-12 px-3 sm:px-4 w-full z-10 flex-grow flex items-center justify-center">
+      <div className="pt-14 pb-8 px-3 sm:px-4 w-full z-10 flex-grow flex items-center justify-center">
         <div className="w-full max-w-[92vw] sm:max-w-md md:max-w-lg mx-auto flex flex-col justify-center items-center">
           <AnimatePresence mode="wait">
             <motion.div

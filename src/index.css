@@ -1,37 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Quicksand:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
+
+:root {
+  --rose-primary: #ff758f;
+  --rose-light: #ffb3c1;
+  --rose-ultra: #fff0f3;
+  --emerald-primary: #10b981;
+  --emerald-light: #d1fae5;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Quicksand', system-ui, sans-serif;
+
+  /* Theme variables defaults (Romantic Pink) */
+  --theme-accent: #ff758f;
+  --theme-accent-light: #ff8fa3;
+  --theme-accent-dark: #be185d;
+  --theme-accent-ultra: #fff0f3;
+  --theme-accent-shadow: rgba(255, 117, 143, 0.3);
+  --theme-accent-shadow-hover: rgba(255, 117, 143, 0.5);
+}
 
 body, html, #root {
   margin: 0;
   padding: 0;
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
-  background-color: #050510; /* Dark space background */
-  font-family: system-ui, -apple-system, sans-serif;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  background-color: #0b132b; /* dark fallback to avoid flickering */
 }
 
-/* Custom Scrollbar for the Romantic Letter */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
-}
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.02);
-  border-radius: 4px;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 153, 187, 0.4);
-  border-radius: 4px;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 153, 187, 0.8);
+/* Glassmorphism Premium Card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 2rem;
+  box-shadow: 
+    0 10px 40px -10px rgba(255, 117, 143, 0.15),
+    0 1px 1px 0 rgba(255, 255, 255, 0.5) inset;
 }
 
-@keyframes letterFadeIn {
-  0% { opacity: 0; }
-  30% { opacity: 0; } /* Retraso para dejar llegar la cámara */
-  100% { opacity: 1; }
+/* Glowing primary button */
+.btn-premium {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 2rem;
+  background: linear-gradient(135deg, var(--theme-accent), var(--theme-accent-light));
+  color: white;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 8px 24px -6px var(--theme-accent-shadow);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.animate-letter {
-  animation: letterFadeIn 2.5s ease-out forwards;
+.btn-premium:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 30px -4px var(--theme-accent-shadow-hover);
+}
+
+.btn-premium:active {
+  transform: translateY(-1px);
+}
+
+/* Back button */
+.btn-back-premium {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.3rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--theme-accent-light);
+  color: var(--theme-accent-dark);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px var(--theme-accent-shadow);
+}
+
+.btn-back-premium:hover {
+  background: var(--theme-accent-ultra);
+  border-color: var(--theme-accent);
+  transform: translateX(-2px);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 117, 143, 0.25);
+  border-radius: 999px;
+}
+
+/* Animations */
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); filter: drop-shadow(0 0 8px rgba(255, 117, 143, 0.5)); }
+}
+.pulse-heart {
+  animation: heartPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes floatBubble {
+  0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+.floating-element {
+  position: absolute;
+  pointer-events: none;
+  animation: floatBubble 14s linear infinite;
+  z-index: 0;
+}
+
+/* Font helpers */
+.serif-title {
+  font-family: var(--font-display);
+}
+
+/* Typed JS styling */
+.typed-cursor {
+  color: var(--rose-primary);
+  font-weight: bold;
 }

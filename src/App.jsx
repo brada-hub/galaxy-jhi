@@ -266,7 +266,7 @@ export default function App() {
 
   return (
     <div 
-      className="min-h-dvh w-full relative overflow-x-hidden flex flex-col justify-center items-center transition-all duration-1000"
+      className="min-h-dvh w-full relative overflow-x-hidden flex flex-col justify-start sm:justify-center items-center transition-all duration-1000"
       style={{ background: currentBackground }}
     >
       <FloatingBackground step={step} />
@@ -301,7 +301,7 @@ export default function App() {
       />
 
       {/* Fully centered container */}
-      <div className="pt-14 pb-8 px-3 sm:px-4 w-full z-10 flex-grow flex items-center justify-center">
+      <div className="pt-14 pb-8 px-3 sm:px-4 w-full z-10 flex-grow flex flex-col justify-start sm:justify-center items-center">
         <div className="w-full max-w-[92vw] sm:max-w-md md:max-w-lg mx-auto flex flex-col justify-center items-center">
           <AnimatePresence mode="wait">
             <motion.div

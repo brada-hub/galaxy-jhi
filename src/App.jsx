@@ -212,17 +212,16 @@ export default function App() {
     setIsMuted((prevVal) => !prevVal);
   }, []);
 
+  // Disable browser automatic scroll restoration on mount
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+  }, []);
+
   // Reset scroll position on step change (with immediate and delayed checks)
   useEffect(() => {
-    // Reset immediately
-    window.scrollTo(0, 0);
-    document.body.scrollTop = 0;
-    if (document.documentElement) {
-      document.documentElement.scrollTop = 0;
-    }
-
-    // Reset again after exit transition completes (0.6s) to ensure new DOM content starts at top
-    const timer = setTimeout(() => {
+    const runScrollReset = () => {
       window.scrollTo(0, 0);
       document.body.scrollTop = 0;
       if (document.documentElement) {
@@ -232,9 +231,21 @@ export default function App() {
       scrollables.forEach((el) => {
         el.scrollTop = 0;
       });
-    }, 650);
+    };
 
-    return () => clearTimeout(timer);
+    // Reset immediately
+    runScrollReset();
+
+    // Reset at multiple milestones during the 0.6s Framer Motion transition to override browser layout reflows
+    const t1 = setTimeout(runScrollReset, 100);
+    const t2 = setTimeout(runScrollReset, 300);
+    const t3 = setTimeout(runScrollReset, 650);
+
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+    };
   }, [step]);
 
   const renderStep = () => {

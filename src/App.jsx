@@ -252,6 +252,15 @@ export default function App() {
     setIsMuted((prevVal) => !prevVal);
   }, []);
 
+  // Reset scroll position on step change
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    const scrollables = document.querySelectorAll('.overflow-y-auto');
+    scrollables.forEach((el) => {
+      el.scrollTop = 0;
+    });
+  }, [step]);
+
   const renderStep = () => {
     switch (step) {
       case 1: return <Step1_Intro onNext={next} />;

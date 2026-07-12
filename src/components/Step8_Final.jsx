@@ -235,21 +235,21 @@ export default function Step8_Final({ onBack }) {
                 <div className="w-full aspect-square bg-gray-100 rounded overflow-hidden relative flex items-center justify-center border border-gray-200/50">
                   <img 
                     src={jhi2} 
-                    alt="Nosotros" 
+                    alt="Tú, la más bonita" 
                     className="w-full h-full object-cover"
                     onError={(e) => {
                       e.target.style.display = 'none';
                       e.target.nextSibling.style.display = 'flex';
                     }}
                   />
-                  <div className="absolute inset-0 flex flex-col items-center justify-center text-[10px] text-gray-400 bg-emerald-50/80 p-2 text-center font-medium hidden">
-                    <Heart size={16} className="text-emerald-400 animate-pulse mb-1 fill-emerald-100" />
-                    <span>Foto de ambos 💚</span>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center text-[10px] text-gray-400 bg-pink-50/80 p-2 text-center font-medium hidden">
+                    <Heart size={16} className="text-pink-400 animate-pulse mb-1 fill-pink-100" />
+                    <span>Tú... la más bonita 💕</span>
                     <span className="text-[8px] text-gray-300 mt-0.5">(jhi2.jpeg)</span>
                   </div>
                 </div>
                 <span className="serif-title text-[10px] text-gray-500 mt-2 font-bold italic tracking-wide">
-                  Nosotros... 🤞
+                  Tú... la más bonita 💕
                 </span>
               </motion.div>
             </div>

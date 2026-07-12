@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sun, Moon, ArrowRight, ArrowLeft, Heart } from 'lucide-react';
+import jhi1 from '../assets/jhi1.jpeg';
 
 export default function Step5_EnMisPensamientos({ onNext, onBack }) {
   const [isNight, setIsNight] = useState(false);
@@ -142,7 +143,7 @@ export default function Step5_EnMisPensamientos({ onNext, onBack }) {
           >
             <div className="w-full aspect-square bg-gray-100 rounded overflow-hidden relative flex items-center justify-center border border-gray-200/50">
               <img 
-                src="/src/assets/jhi1.jpeg" 
+                src={jhi1} 
                 alt="Pensándote" 
                 className="w-full h-full object-cover"
                 onError={(e) => {

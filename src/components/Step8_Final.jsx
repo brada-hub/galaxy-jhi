@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart, Sparkles, Mail, MailOpen, ArrowLeft } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import jhi2 from '../assets/jhi2.jpeg';
 
 function heartConfetti() {
   const defaults = { startVelocity: 30, spread: 360, ticks: 100, zIndex: 9999 };
@@ -233,7 +234,7 @@ export default function Step8_Final({ onBack }) {
               >
                 <div className="w-full aspect-square bg-gray-100 rounded overflow-hidden relative flex items-center justify-center border border-gray-200/50">
                   <img 
-                    src="/src/assets/jhi2.jpeg" 
+                    src={jhi2} 
                     alt="Nosotros" 
                     className="w-full h-full object-cover"
                     onError={(e) => {

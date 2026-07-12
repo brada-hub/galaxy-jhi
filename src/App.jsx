@@ -212,13 +212,29 @@ export default function App() {
     setIsMuted((prevVal) => !prevVal);
   }, []);
 
-  // Reset scroll position on step change
+  // Reset scroll position on step change (with immediate and delayed checks)
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    const scrollables = document.querySelectorAll('.overflow-y-auto');
-    scrollables.forEach((el) => {
-      el.scrollTop = 0;
-    });
+    // Reset immediately
+    window.scrollTo(0, 0);
+    document.body.scrollTop = 0;
+    if (document.documentElement) {
+      document.documentElement.scrollTop = 0;
+    }
+
+    // Reset again after exit transition completes (0.6s) to ensure new DOM content starts at top
+    const timer = setTimeout(() => {
+      window.scrollTo(0, 0);
+      document.body.scrollTop = 0;
+      if (document.documentElement) {
+        document.documentElement.scrollTop = 0;
+      }
+      const scrollables = document.querySelectorAll('.overflow-y-auto');
+      scrollables.forEach((el) => {
+        el.scrollTop = 0;
+      });
+    }, 650);
+
+    return () => clearTimeout(timer);
   }, [step]);
 
   const renderStep = () => {
